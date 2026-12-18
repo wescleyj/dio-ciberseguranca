@@ -1,0 +1,59 @@
+services:
+  ftp-lab:
+    image: fauria/vsftpd
+    container_name: lab-ftp
+    hostname: ftp-lab
+    environment:
+      FTP_USER: usuario_teste
+      FTP_PASS: SenhaExemplo123
+      PASV_ENABLE: "NO"
+    networks:
+      lab_isolada:
+        ipv4_address: 172.30.0.10
+    restart: "no"
+
+  web-lab:
+    image: vulnerables/web-dvwa
+    container_name: lab-web-dvwa
+    hostname: web-lab
+    networks:
+      lab_isolada:
+        ipv4_address: 172.30.0.20
+    restart: "no"
+
+  smb-lab:
+    image: dperson/samba
+    container_name: lab-smb
+    hostname: smb-lab
+    command: >
+      -u "analista;SenhaExemplo123"
+      -u "suporte;TrocarNoPrimeiroLogin!"
+      -s "documentos;/share;yes;no;no;analista,suporte"
+    networks:
+      lab_isolada:
+        ipv4_address: 172.30.0.30
+    restart: "no"
+
+  auditoria-lab:
+    image: kalilinux/kali-rolling
+    container_name: lab-auditoria
+    hostname: auditoria-lab
+    depends_on:
+      - ftp-lab
+      - web-lab
+      - smb-lab
+    volumes:
+      - ./wordlists:/lab/wordlists:ro
+    networks:
+      lab_isolada:
+        ipv4_address: 172.30.0.100
+    command: ["sleep", "infinity"]
+    restart: "no"
+
+networks:
+  lab_isolada:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

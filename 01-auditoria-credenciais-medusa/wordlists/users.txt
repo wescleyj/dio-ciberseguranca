@@ -1,0 +1,7 @@
+# Lista fictícia de usuários para ilustração de auditoria de credenciais em laboratório isolado
+admin
+analista
+suporte
+operador
+usuario_teste
+backup
