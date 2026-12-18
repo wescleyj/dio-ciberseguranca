@@ -9,6 +9,7 @@ Repositório monorepo reunindo os entregáveis práticos e estudos de caso do **
 | # | Projeto | Foco | Status |
 |---|---|---|---|
 | 01 | [Auditoria de Robustez de Credenciais e Hardening de Serviços](./01-auditoria-credenciais-medusa/) | Arquitetura Docker isolada, auditoria de políticas de senha (FTP, HTTP/DVWA e SMB) e hardening defensivo | ✅ Concluído |
+| 02 | [Análise de Mecanismos de Ameaças e Defesa com Python](./02-analise-malware-defesa-python/) | Estudo conceitual defensivo (criptografia simétrica em sandbox, arquitetura de captura de entrada), detector de integridade SHA-256 (FIM) e guia de mitigação | ✅ Concluído |
 
 ## 🧰 Pré-requisitos Gerais
 

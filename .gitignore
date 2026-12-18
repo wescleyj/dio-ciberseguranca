@@ -8,6 +8,10 @@ __pycache__/
 *.py[cod]
 .venv/
 
+# Chaves e artefatos temporários de simulação
+*.key
+baseline_hashes.json
+
 # Sistema operacional e editores
 .DS_Store
 Thumbs.db
