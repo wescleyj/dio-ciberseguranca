@@ -17,3 +17,5 @@ Repositório monorepo reunindo os entregáveis práticos e estudos de caso do **
 - Docker e Docker Compose v2 (opcional, para subir o laboratório isolado)
 
 Cada pasta contém seu próprio `README.md` com arquitetura, guia técnico e checklist de boas práticas de segurança.
+
+> **Educational use only.** Run these labs only in isolated environments that you own or are authorized to test.
